@@ -1,0 +1,291 @@
+:root {
+            --primary: #1a73e8;
+            --primary-hover: #1557b0;
+            --bg-color: #f8f9fa;
+            --surface: #ffffff;
+            --text: #202124;
+            --text-secondary: #5f6368;
+            --correct: #1e8e3e;
+            --incorrect: #d93025;
+            --border: #dadce0;
+            --modal-overlay: rgba(0,0,0,0.5);
+            --char-current-bg: rgba(26,115,232,0.1);
+        }
+
+        body.dark-mode {
+            --primary: #8ab4f8;
+            --primary-hover: #aecbfa;
+            --bg-color: #202124;
+            --surface: #292a2d;
+            --text: #e8eaed;
+            --text-secondary: #9aa0a6;
+            --correct: #81c995;
+            --incorrect: #f28b82;
+            --border: #5f6368;
+            --modal-overlay: rgba(0,0,0,0.7);
+            --char-current-bg: rgba(138, 180, 248, 0.15);
+        }
+
+        body {
+            font-family: 'Cairo', 'Google Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-size: 20px;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            z-index: 1001;
+            padding: 0;
+        }
+        .theme-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            background: var(--surface);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            transition: background-color 0.3s;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--modal-overlay);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: background-color 0.3s;
+        }
+
+        .modal {
+            background: var(--surface);
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            transition: background-color 0.3s;
+        }
+
+        .modal h2 {
+            margin-top: 0;
+            color: var(--primary);
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        select, input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 16px;
+            box-sizing: border-box;
+            background-color: var(--bg-color);
+            color: var(--text);
+            transition: border-color 0.3s, background-color 0.3s, color 0.3s;
+        }
+        
+        select:focus, input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px var(--char-current-bg);
+        }
+
+        button {
+            background: var(--primary);
+            color: #ffffff; /* Always white text on primary button */
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-family: inherit;
+            width: 100%;
+        }
+        body.dark-mode button {
+            color: #202124; /* Dark text on light primary button in dark mode */
+        }
+
+        button:hover {
+            background: var(--primary-hover);
+        }
+
+        button.secondary {
+            background: var(--bg-color);
+            color: var(--text);
+            margin-top: 10px;
+            border: 1px solid var(--border);
+        }
+        button.secondary:hover {
+            background: var(--border);
+        }
+
+        /* App Layout */
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stats-top {
+            display: flex;
+            gap: 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .typing-area-container {
+            position: relative;
+        }
+
+        #typing-text {
+            font-size: 24px;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            user-select: none;
+            direction: inherit;
+            min-height: 150px;
+        }
+
+        #typing-text.js-mode {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 20px;
+            direction: ltr;
+            text-align: left;
+        }
+
+        #typing-text.en-mode {
+            direction: ltr;
+            text-align: left;
+        }
+
+        .char {
+            border-bottom: 2px solid transparent;
+            position: relative;
+        }
+
+        .char.correct {
+            color: var(--correct);
+        }
+
+        .char.incorrect {
+            color: var(--incorrect);
+            border-bottom: 2px solid var(--incorrect);
+        }
+
+        .char.current {
+            background-color: var(--char-current-bg);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .controls {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .controls button {
+            width: auto;
+        }
+
+        /* Results Modal */
+        .results-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .result-item {
+            background: var(--bg-color);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+        .result-value {
+            font-size: 2em;
+            color: var(--primary);
+            font-weight: bold;
+        }
+        .result-label {
+            color: var(--text-secondary);
+            font-size: 0.9em;
+        }
+
+        /* New Chars Stats Section */
+        .chars-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .chars-stat-box {
+            background: var(--bg-color);
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+        .chars-stat-val {
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+        .chars-stat-label {
+            font-size: 0.8em;
+            color: var(--text-secondary);
+        }
+        .val-total { color: var(--text); }
+        .val-correct { color: var(--correct); }
+        .val-incorrect { color: var(--incorrect); }
+        
+        .hidden { display: none !important; }
